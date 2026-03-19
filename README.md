@@ -1,73 +1,75 @@
-# React + TypeScript + Vite
+# 💾 Project Inspector — Floppy Edition
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> *Un analizzatore di `package.json` con estetica brutale anni '80/'90, ispirato al Commodore 64.*
 
-Currently, two official plugins are available:
+```
+**** PROJECT INSPECTOR V1 ****
+64K RAM SYSTEM. PRONTO.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+READY. █
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Cos'è
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+**Project Inspector** è una web app che analizza il tuo `package.json` e ti restituisce:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Tipo di progetto** — Next.js, React SPA + Vite, React SPA generico, Node/JS
+- **Stack rilevato** — framework, bundler, TypeScript
+- **Warning** — script mancanti (test, lint)
+- **Suggerimenti** — best practice per migliorare la configurazione
+
+Il tutto con un'interfaccia **retro CRT** completa di scanline, cursore lampeggiante e un **floppy disk cliccabile** per caricare il file.
+
+## Screenshot
+
+Carica un `package.json` cliccando sul floppy disk e guarda l'analisi apparire sullo schermo come un terminale degli anni '80.
+
+## Tech Stack
+
+| Tecnologia | Versione |
+|---|---|
+| React | 19 |
+| TypeScript | 5.9 |
+| Vite | 8 |
+| ESLint | 9 |
+| Font | Press Start 2P |
+
+## Quick Start
+
+```bash
+# Installa le dipendenze
+npm install
+
+# Avvia in modalità sviluppo
+npm run dev
+
+# Build per produzione
+npm run build
+
+# Preview della build
+npm run preview
+
+# Linting
+npm run lint
 ```
+
+## Come funziona
+
+1. Apri l'app nel browser
+2. Clicca sul **floppy disk** (o trascinaci sopra il mouse)
+3. Seleziona un file `package.json`
+4. L'analisi appare istantaneamente sullo schermo CRT
+
+## Struttura
+
+```
+src/
+├── App.tsx        # Componente principale + logica di analisi
+├── App.css        # Stili retro: floppy disk, CRT, risultati
+├── index.css      # Theme globale C64, animazioni, effetti CRT
+└── main.tsx       # Entry point React
+```
+
+## Licenza
+
+MIT
